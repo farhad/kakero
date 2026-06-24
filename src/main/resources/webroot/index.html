@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Kakero Penalty Clash</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="scoreboard" aria-label="Match score">
+        <div>
+          <span class="label">You</span>
+          <strong id="player-score">0</strong>
+        </div>
+        <div class="brand">
+          <span>Kakero</span>
+          <strong>Penalty Clash</strong>
+        </div>
+        <div>
+          <span class="label">Rival</span>
+          <strong id="opponent-score">0</strong>
+        </div>
+      </section>
+
+      <section class="status-card" aria-live="polite">
+        <p id="status">Tap play to enter a 30-second penalty duel.</p>
+        <span id="role-pill">Match day mode</span>
+      </section>
+
+      <section class="goal-wrap" aria-label="Goal zones">
+        <div class="net">
+          <button class="zone" data-zone="1">1</button>
+          <button class="zone" data-zone="2">2</button>
+          <button class="zone" data-zone="3">3</button>
+          <button class="zone" data-zone="4">4</button>
+          <button class="zone" data-zone="5">5</button>
+          <button class="zone" data-zone="6">6</button>
+          <button class="zone" data-zone="7">7</button>
+          <button class="zone" data-zone="8">8</button>
+          <button class="zone" data-zone="9">9</button>
+        </div>
+      </section>
+
+      <section class="passes" aria-label="Passes and ads">
+        <button id="day-pass">$1 Day Pass</button>
+        <button id="week-pass">$5 Week Pass</button>
+        <div class="ad-slot">Ad break slot</div>
+      </section>
+
+      <section class="leaderboard" aria-label="Weekly leaderboard">
+        <div class="section-title">
+          <span>Weekly Top 3 Prize Race</span>
+          <button id="refresh-board">Refresh</button>
+        </div>
+        <ol id="leaderboard"></ol>
+      </section>
+    </main>
+
+    <nav class="action-bar" aria-label="Game actions">
+      <button id="play-button">Play</button>
+      <button id="share-button">Challenge Friend</button>
+    </nav>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

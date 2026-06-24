@@ -1,5 +1,5 @@
 # Frontend Test Cases
 
-- `given invoice details when the user generates a sprint then the UI shows API reminders`
-- `given generated launch assets when the user views the workspace then it shows monetization and outreach targets`
-- `given generated reminders when the user copies one then the button confirms the action`
+- `given mobile game shell when html is loaded then it includes viewport and nine goal zones`
+- `given mobile stylesheet when css is loaded then it uses mobile first game constraints`
+- `given frontend script when loaded then it connects with websocket and handles quota prompts`

@@ -1,6 +1,6 @@
-node_modules
-dist
-dist-server
+build
+.gradle
+.kotlin
 .DS_Store
 coverage
 *.log

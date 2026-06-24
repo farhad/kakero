@@ -18,3 +18,10 @@
 - Added backend coverage for serving the frontend shell.
 - Expanded the product from a simple invoice tool into a launch workspace with offer positioning, guarantee, checkout call to action, outreach copy, and 30-day monetization targets.
 - Added backend and frontend coverage for launch assets and monetization targets.
+- Replaced the prototype app with Kakero Penalty Clash, a mobile-first online penalty game.
+- Added a Vert.x Kotlin backend, Postgres persistence, Redis-backed matchmaking/live match state, WebSocket gameplay, and plain HTML/CSS/JavaScript frontend.
+- Added Docker Compose services for the app, PostgreSQL, and Redis.
+- Updated backend and frontend test ledgers for the penalty game.
+- Switched startup schema creation to deterministic statement-by-statement migration and quieted runtime logging.
+- Added automated frontend asset tests for mobile viewport, nine-zone goal UI, mobile CSS constraints, WebSocket connection, and quota prompt handling.
+- Verified live Docker WebSocket gameplay through CPU fallback and round resolution.
