@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -45,6 +45,45 @@ const planResponse = {
     ],
     positioning:
       "A $19 overdue-invoice follow-up pack that helps freelancers recover one late payment faster without sounding desperate."
+  },
+  launchPlan: {
+    offer:
+      "$19 Invoice Sprint Pack: a custom 3-email collection sequence, payment-date script, and 30-day follow-up tracker for freelancers with overdue invoices.",
+    guarantee:
+      "If the buyer does not get a payment date or a clear next step after using the sequence for seven days, rewrite the sequence once at no charge.",
+    checkoutCallToAction: "Buy the $19 Sprint Pack",
+    salesTarget: "Sell 53 packs or recover one $2,400 overdue invoice and convert that proof into pack sales.",
+    outreachAssets: [
+      {
+        channel: "Cold email",
+        title: "Freelancer overdue invoice audit",
+        copy: "Subject: quick fix for overdue automation audit invoices"
+      },
+      {
+        channel: "LinkedIn",
+        title: "Proof post",
+        copy: "A late invoice is not just admin friction."
+      },
+      {
+        channel: "Community",
+        title: "No-pitch helpful post",
+        copy: "If a client is late, do not send just checking in again."
+      }
+    ],
+    launchDays: [
+      {
+        day: 1,
+        theme: "Proof",
+        action: "Draft 10 real invoice scenarios and publish two before-and-after follow-up examples.",
+        target: "10 proof assets"
+      },
+      {
+        day: 2,
+        theme: "Direct sales",
+        action: "Send 50 targeted emails to freelancers and agencies with visible client work.",
+        target: "50 sends"
+      }
+    ]
   }
 };
 
@@ -78,7 +117,15 @@ describe("App", () => {
     await userEvent.click(screen.getByRole("button", { name: /generate sprint/i }));
 
     await waitFor(() => expect(screen.getByText("Quick check on invoice for automation audit")).toBeInTheDocument());
-    expect(screen.getByText(/53/)).toBeInTheDocument();
+    expect(within(screen.getByLabelText("Revenue model")).getByText("53")).toBeInTheDocument();
+  });
+
+  it("given generated launch assets when the user views the workspace then it shows monetization and outreach targets", async () => {
+    render(<App />);
+
+    expect(screen.getByText(/Buy the \$19 Sprint Pack/)).toBeInTheDocument();
+    expect(screen.getByText("Cold email")).toBeInTheDocument();
+    expect(screen.getByText("10 proof assets")).toBeInTheDocument();
   });
 
   it("given generated reminders when the user copies one then the button confirms the action", async () => {

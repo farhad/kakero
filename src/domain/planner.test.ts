@@ -29,4 +29,17 @@ describe("planner", () => {
     expect(plan.revenuePlan.customersNeeded).toBe(53);
     expect(plan.reminders).toHaveLength(3);
   });
+
+  it("given a lead when creating a sprint plan then it includes launch assets for selling the offer", () => {
+    const plan = createSprintPlan({
+      clientName: "Acme",
+      invoiceAmount: 1250,
+      daysOverdue: 10,
+      service: "landing page"
+    });
+
+    expect(plan.launchPlan.outreachAssets).toHaveLength(3);
+    expect(plan.launchPlan.launchDays[0].target).toBe("10 proof assets");
+    expect(plan.launchPlan.salesTarget).toContain("$1,250");
+  });
 });

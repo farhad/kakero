@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
@@ -11,7 +12,7 @@ const leadSchema = z.object({
   service: z.string().max(120).default("")
 });
 
-export function createApp() {
+export function createApp(options: { staticPath?: string } = {}) {
   const app = express();
   app.use(express.json());
 
@@ -31,10 +32,17 @@ export function createApp() {
   });
 
   const dirname = path.dirname(fileURLToPath(import.meta.url));
-  const staticPath = path.resolve(dirname, "../dist");
+  const staticPath = options.staticPath ?? path.resolve(dirname, "../../dist");
   app.use(express.static(staticPath));
-  app.get("*splat", (_request, response) => {
-    response.sendFile(path.join(staticPath, "index.html"));
+  app.get(/^(?!\/api).*/, (_request, response) => {
+    const indexPath = path.join(staticPath, "index.html");
+
+    if (!fs.existsSync(indexPath)) {
+      response.status(404).send("Frontend build not found");
+      return;
+    }
+
+    response.sendFile(indexPath);
   });
 
   return app;

@@ -1,4 +1,4 @@
-import { ArrowRight, Copy, DollarSign, MailCheck, Target } from "lucide-react";
+import { ArrowRight, Copy, DollarSign, MailCheck, Megaphone, Target } from "lucide-react";
 import { FormEvent, useMemo, useState } from "react";
 import { createSprintPlan } from "./domain/planner";
 import type { SprintPlan } from "./types/planner";
@@ -146,6 +146,58 @@ export function App() {
             {copiedStep === 99 ? "Sequence copied" : "Copy full sequence"}
           </button>
         </aside>
+      </section>
+
+      <section className="launch" aria-label="Launch workspace">
+        <div className="panel panel--offer">
+          <div className="panel__heading">
+            <DollarSign size={22} aria-hidden="true" />
+            <h2>Sellable offer</h2>
+          </div>
+          <p className="offer">{plan.launchPlan.offer}</p>
+          <p className="guarantee">{plan.launchPlan.guarantee}</p>
+          <div className="sales-target">
+            <strong>{plan.launchPlan.checkoutCallToAction}</strong>
+            <span>{plan.launchPlan.salesTarget}</span>
+          </div>
+        </div>
+
+        <div className="panel">
+          <div className="panel__heading">
+            <Megaphone size={22} aria-hidden="true" />
+            <h2>Outreach copy</h2>
+          </div>
+          <div className="assets">
+            {plan.launchPlan.outreachAssets.map((asset, index) => (
+              <article className="asset" key={asset.channel}>
+                <span>{asset.channel}</span>
+                <h3>{asset.title}</h3>
+                <p>{asset.copy}</p>
+                <button type="button" onClick={() => copyText(asset.copy, index + 200)}>
+                  <Copy size={16} aria-hidden="true" />
+                  {copiedStep === index + 200 ? "Copied" : "Copy"}
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="panel panel--timeline">
+          <div className="panel__heading">
+            <Target size={22} aria-hidden="true" />
+            <h2>Launch targets</h2>
+          </div>
+          <div className="timeline">
+            {plan.launchPlan.launchDays.map((day) => (
+              <article className="day" key={`${day.day}-${day.theme}`}>
+                <span>Day {day.day}</span>
+                <h3>{day.theme}</h3>
+                <p>{day.action}</p>
+                <strong>{day.target}</strong>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   );

@@ -1,4 +1,7 @@
 import request from "supertest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { createApp } from "./app";
 
@@ -27,5 +30,14 @@ describe("createApp", () => {
 
     expect(response.status).toBe(400);
     expect(response.body.error).toBe("Invalid invoice details");
+  });
+
+  it("given a browser request when serving the app then it returns the frontend shell", async () => {
+    const staticPath = fs.mkdtempSync(path.join(os.tmpdir(), "invoice-sprint-"));
+    fs.writeFileSync(path.join(staticPath, "index.html"), "<html><title>Invoice Sprint</title></html>");
+    const response = await request(createApp({ staticPath })).get("/");
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain("Invoice Sprint");
   });
 });

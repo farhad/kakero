@@ -11,3 +11,10 @@
 - Added pnpm build-script approval and Docker ignore rules for reproducible container builds.
 - Fixed the production start command to use the emitted server entrypoint.
 - Started the app with Docker Compose and verified the health and sprint-plan API endpoints on port 4174.
+
+## 2026-06-24
+
+- Fixed the production browser route that returned Express `Not Found` instead of the frontend app.
+- Added backend coverage for serving the frontend shell.
+- Expanded the product from a simple invoice tool into a launch workspace with offer positioning, guarantee, checkout call to action, outreach copy, and 30-day monetization targets.
+- Added backend and frontend coverage for launch assets and monetization targets.

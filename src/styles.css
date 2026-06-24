@@ -166,11 +166,16 @@ input:focus {
   font-weight: 850;
 }
 
-.grid {
+.grid,
+.launch {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
   gap: 24px;
   margin-top: 24px;
+}
+
+.launch {
+  grid-template-columns: minmax(280px, 0.7fr) minmax(320px, 1fr);
 }
 
 .panel {
@@ -260,9 +265,134 @@ ol {
   background: #f0c85a;
 }
 
+.panel--offer {
+  background: #eef8f2;
+}
+
+.offer {
+  color: #263331;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.guarantee {
+  padding: 14px;
+  color: #153832;
+  background: #d4f0e2;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+
+.sales-target {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.sales-target strong {
+  font-size: 1.4rem;
+}
+
+.sales-target span {
+  color: #51615b;
+  line-height: 1.55;
+}
+
+.assets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.asset {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e3ddd1;
+  border-radius: 8px;
+}
+
+.asset span {
+  color: #0d6b57;
+  font-size: 0.82rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.asset h3 {
+  margin: 8px 0;
+  font-size: 1rem;
+}
+
+.asset p {
+  flex: 1;
+  color: #4e5653;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.asset button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  color: #ffffff;
+  background: #0d6b57;
+  border-radius: 6px;
+  font-weight: 850;
+}
+
+.panel--timeline {
+  grid-column: 1 / -1;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.day {
+  min-height: 210px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #e3ddd1;
+  border-radius: 8px;
+}
+
+.day span {
+  color: #776c61;
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.day h3 {
+  margin: 8px 0;
+  font-size: 1rem;
+}
+
+.day p {
+  color: #4e5653;
+  line-height: 1.5;
+}
+
+.day strong {
+  display: block;
+  color: #0d6b57;
+}
+
 @media (max-width: 860px) {
   .hero,
-  .grid {
+  .grid,
+  .launch {
+    grid-template-columns: 1fr;
+  }
+
+  .assets,
+  .timeline {
     grid-template-columns: 1fr;
   }
 

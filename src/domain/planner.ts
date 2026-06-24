@@ -1,4 +1,4 @@
-import type { InvoiceLead, ReminderStep, RevenuePlan, SprintPlan } from "../types/planner.js";
+import type { InvoiceLead, LaunchPlan, ReminderStep, RevenuePlan, SprintPlan } from "../types/planner.js";
 
 const price = 19;
 const targetRevenue = 1000;
@@ -67,12 +67,82 @@ export function createRevenuePlan(): RevenuePlan {
   };
 }
 
+export function createLaunchPlan(lead: InvoiceLead): LaunchPlan {
+  const cleanLead = sanitizeLead(lead);
+  const service = cleanLead.service || "client work";
+  const amount = cleanLead.invoiceAmount || 1500;
+
+  return {
+    offer: "$19 Invoice Sprint Pack: a custom 3-email collection sequence, payment-date script, and 30-day follow-up tracker for freelancers with overdue invoices.",
+    guarantee:
+      "If the buyer does not get a payment date or a clear next step after using the sequence for seven days, rewrite the sequence once at no charge.",
+    checkoutCallToAction: "Buy the $19 Sprint Pack",
+    salesTarget: `Sell 53 packs or recover one $${amount.toLocaleString("en-US")} overdue invoice and convert that proof into pack sales.`,
+    outreachAssets: [
+      {
+        channel: "Cold email",
+        title: "Freelancer overdue invoice audit",
+        copy: `Subject: quick fix for overdue ${service} invoices\n\nHi, I built a $19 Invoice Sprint Pack for freelancers who need a firm but professional way to follow up on late invoices. If you have one overdue payment, reply with the amount and days overdue and I will send the first follow-up free.`
+      },
+      {
+        channel: "LinkedIn",
+        title: "Proof post",
+        copy: `A late invoice is not just admin friction. It is cash flow sitting in someone else's inbox. I am testing a $19 Invoice Sprint Pack this month: three follow-ups, one payment-date script, and a tracker. First 10 freelancers can send me an overdue invoice scenario and I will draft the first message free.`
+      },
+      {
+        channel: "Community",
+        title: "No-pitch helpful post",
+        copy: `If a client is ${cleanLead.daysOverdue || 14}+ days late, do not send "just checking in" again. Ask for the exact payment date, the person responsible, and whether anything blocks payment. I packaged the sequence I use into a $19 sprint for freelancers who want the wording done for them.`
+      }
+    ],
+    launchDays: [
+      {
+        day: 1,
+        theme: "Proof",
+        action: "Draft 10 real invoice scenarios and publish two before-and-after follow-up examples.",
+        target: "10 proof assets"
+      },
+      {
+        day: 2,
+        theme: "Direct sales",
+        action: "Send 50 targeted emails to freelancers and agencies with visible client work.",
+        target: "50 sends"
+      },
+      {
+        day: 3,
+        theme: "Community pull",
+        action: "Post the free first-message offer in two freelancer communities and answer every reply.",
+        target: "20 conversations"
+      },
+      {
+        day: 7,
+        theme: "Conversion",
+        action: "Turn replies into paid pack orders using the $19 checkout call to action.",
+        target: "10 sales"
+      },
+      {
+        day: 14,
+        theme: "Proof loop",
+        action: "Collect outcomes, rewrite the strongest example into a public case note, and resend to non-buyers.",
+        target: "25 follow-ups"
+      },
+      {
+        day: 30,
+        theme: "Revenue close",
+        action: "Offer a same-day custom sequence upgrade to every warm lead still carrying an unpaid invoice.",
+        target: "$1000 collected"
+      }
+    ]
+  };
+}
+
 export function createSprintPlan(lead: InvoiceLead): SprintPlan {
   const cleanLead = sanitizeLead(lead);
 
   return {
     lead: cleanLead,
     reminders: createReminders(cleanLead),
-    revenuePlan: createRevenuePlan()
+    revenuePlan: createRevenuePlan(),
+    launchPlan: createLaunchPlan(cleanLead)
   };
 }
