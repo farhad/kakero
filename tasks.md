@@ -1,0 +1,13 @@
+# Task Ledger
+
+## 2026-06-23
+
+- Started the project from an empty repository.
+- Created Invoice Sprint, a small full-stack web app for generating overdue-invoice follow-up sequences and a $1000-in-30-days revenue plan under a $50 budget.
+- Added Express API endpoints for health checks and sprint plan generation.
+- Added React UI for invoice inputs, generated reminders, copy actions, and revenue plan display.
+- Added backend, domain, and frontend tests using Vitest, Supertest, and Testing Library.
+- Added lint, build, Dockerfile, Docker Compose, and test documentation files.
+- Added pnpm build-script approval and Docker ignore rules for reproducible container builds.
+- Fixed the production start command to use the emitted server entrypoint.
+- Started the app with Docker Compose and verified the health and sprint-plan API endpoints on port 4174.
